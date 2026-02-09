@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine? 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: "LucySaidOk";
+  src: url("LucySaidOk.ttf");
+}
+
+:root {
+  --pink: #FFB6D9;
+  --hotpink: #FF69B4;
+  --rose: #FF1493;
+  --lavender: #E6D5F5;
+  --peach: #FFDEE9;
+  --sparkle: #FFF0F6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #FFE5EC 0%, #FFC2D4 25%, #E6D5F5 50%, #FFB6D9 75%, #FFE5EC 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow: hidden;
+  position: relative;
+  font-family: "LucySaidOk", cursive;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- FLOATING BUBBLES & HEARTS ---------- */
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: radial-gradient(circle, rgba(255, 182, 217, 0.4), rgba(230, 213, 245, 0.2));
+  border-radius: 50%;
+  animation: floatUp 8s infinite ease-in;
+  box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -100px;
+    opacity: 0;
+    transform: translateX(0) scale(1);
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 110vh;
+    opacity: 0;
+    transform: translateX(100px) scale(1.5);
+  }
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 30px;
+  animation: floatUpHeart 10s infinite ease-in;
+  opacity: 0;
+}
+
+@keyframes floatUpHeart {
+  0% {
+    bottom: -50px;
+    opacity: 0;
+    transform: translateX(0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    bottom: 110vh;
+    opacity: 0;
+    transform: translateX(-50px) rotate(360deg);
+  }
+}
+
+/* ---------- SPARKLES ---------- */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: sparkleAnim 2s infinite ease-in-out;
+  box-shadow: 0 0 10px #FFB6D9, 0 0 20px #FF69B4;
+}
+
+@keyframes sparkleAnim {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* ---------- CONTAINER ---------- */
+.container {
+  text-align: center;
+  padding-top: 10vh;
+  z-index: 5;
+  position: relative;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  color: #C71585;
+  text-shadow: 
+    2px 2px 0px rgba(255, 182, 217, 0.8),
+    4px 4px 10px rgba(255, 105, 180, 0.5),
+    0 0 30px rgba(255, 20, 147, 0.3);
+  margin-bottom: 1rem;
+  animation: titleGlow 3s infinite ease-in-out;
+  line-height: 1.4;
+  padding: 0 1rem;
+}
+
+@keyframes titleGlow {
+  0%, 100% {
+    text-shadow: 
+      2px 2px 0px rgba(255, 182, 217, 0.8),
+      4px 4px 10px rgba(255, 105, 180, 0.5),
+      0 0 30px rgba(255, 20, 147, 0.3);
+  }
+  50% {
+    text-shadow: 
+      2px 2px 0px rgba(255, 182, 217, 1),
+      4px 4px 15px rgba(255, 105, 180, 0.8),
+      0 0 50px rgba(255, 20, 147, 0.6);
+  }
+}
+
+.vamsi-pic {
+  width: clamp(120px, 25vw, 200px);
+  height: clamp(120px, 25vw, 200px);
+  border-radius: 50%;
+  border: 6px solid #FFB6D9;
+  box-shadow: 
+    0 0 30px rgba(255, 105, 180, 0.6),
+    0 0 60px rgba(230, 213, 245, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.3);
+  margin: 2rem auto;
+  object-fit: cover;
+  animation: picturePulse 2s infinite ease-in-out;
+}
+
+@keyframes picturePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 0 30px rgba(255, 105, 180, 0.6),
+      0 0 60px rgba(230, 213, 245, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 40px rgba(255, 105, 180, 0.8),
+      0 0 80px rgba(230, 213, 245, 0.6);
+  }
+}
+
+/* ---------- BUTTONS ---------- */
+.buttons {
+  margin-top: 3rem;
+  position: relative;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 0 1rem;
+}
+
+button {
+  padding: 1.2rem 3rem;
+  border-radius: 50px;
+  border: none;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  cursor: pointer;
+  font-family: "LucySaidOk", cursive;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #FF69B4, #FF1493);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  animation: yesGlow 2s infinite ease-in-out;
+  z-index: 2;
+}
+
+#yesBtn::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+@keyframes yesGlow {
+  0%, 100% {
+    box-shadow: 
+      0 8px 25px rgba(255, 20, 147, 0.4),
+      0 0 40px rgba(255, 105, 180, 0.6);
+  }
+  50% {
+    box-shadow: 
+      0 8px 35px rgba(255, 20, 147, 0.6),
+      0 0 60px rgba(255, 105, 180, 0.9);
+  }
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 
+    0 12px 35px rgba(255, 20, 147, 0.6),
+    0 0 70px rgba(255, 105, 180, 1);
+}
+
+.heartBeat {
+  animation: thump 0.4s ease !important;
+}
+
+@keyframes thump {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+#noBtn {
+  position: absolute;
+  background: linear-gradient(135deg, #DDD, #BBB);
+  color: #666;
+  transition: all 0.2s ease;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+#noBtn:hover {
+  background: linear-gradient(135deg, #CCC, #AAA);
+}
+
+/* ---------- SPARKLE TRAIL ---------- */
+.trail-sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #FF69B4;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: trailFade 1s ease-out forwards;
+  box-shadow: 0 0 10px #FF1493;
+}
+
+@keyframes trailFade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) translateY(-30px);
+  }
+}
+
+/* ---------- CONFETTI ---------- */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--color);
+  animation: confettiFall 3s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+
+/* ---------- REVEAL SECTION ---------- */
+.reveal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(135deg, #FFE5EC, #FFC2D4, #E6D5F5);
+  z-index: 100;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  font-family: "Quicksand", sans-serif !important;
+  animation: revealFadeIn 1s ease;
+}
+
+@keyframes revealFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reveal h2 {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: #C71585;
+  max-width: 90%;
+  margin-bottom: 3rem;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.6;
+  text-shadow: 2px 2px 4px rgba(255, 182, 217, 0.5);
+}
+
+/* ---------- LINEUP ---------- */
+.lineup {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  max-width: 90%;
+}
+
+.lineup img {
+  width: clamp(80px, 15vw, 120px);
+  height: clamp(80px, 15vw, 120px);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 5px 15px rgba(255, 105, 180, 0.4));
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.lineup.dance img {
+  opacity: 1;
+  transform: translateY(0);
+  animation: bounce 0.6s infinite ease-in-out;
+}
+
+.lineup.dance img:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.lineup.dance img:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.lineup.dance img:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.lineup.dance img:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.lineup.dance img:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+.lineup.dance img:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.1) rotate(5deg);
+  }
+}
+
+/* ---------- MOBILE RESPONSIVENESS ---------- */
+@media (max-width: 768px) {
+  .buttons {
+    height: 200px;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  #noBtn {
+    position: absolute;
+  }
+  
+  button {
+    padding: 1rem 2rem;
+  }
+  
+  .lineup {
+    gap: 1rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating bubbles -->
+<script>
+// Create bubbles
+for (let i = 0; i < 15; i++) {
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.style.width = (Math.random() * 60 + 40) + 'px';
+  bubble.style.height = bubble.style.width;
+  bubble.style.left = Math.random() * 100 + '%';
+  bubble.style.animationDelay = Math.random() * 8 + 's';
+  bubble.style.animationDuration = (Math.random() * 6 + 6) + 's';
+  document.body.appendChild(bubble);
+}
+
+// Create floating hearts
+const hearts = ['💕', '💖', '💗', '💝', '💓', '💞'];
+for (let i = 0; i < 20; i++) {
+  const heart = document.createElement('div');
+  heart.className = 'heart-float';
+  heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+  heart.style.left = Math.random() * 100 + '%';
+  heart.style.animationDelay = Math.random() * 10 + 's';
+  heart.style.animationDuration = (Math.random() * 8 + 8) + 's';
+  document.body.appendChild(heart);
+}
+
+// Create sparkles
+for (let i = 0; i < 30; i++) {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'sparkle';
+  sparkle.style.left = Math.random() * 100 + '%';
+  sparkle.style.top = Math.random() * 100 + '%';
+  sparkle.style.animationDelay = Math.random() * 2 + 's';
+  document.body.appendChild(sparkle);
+}
+</script>
+
+<div class="container" id="main">
+  <h1>Vamsi Sunkaranam 💕<br>Will You Be My Valentine? 💘</h1>
+  
+  <img src="vamsi.jpg" alt="Vamsi" class="vamsi-pic" />
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<div class="reveal" id="reveal">
+  <h2>YAYYY! CAN'T WAIT TO SPEND V-DAY AT THE CFA JOB FAIR 30304903034 KMS AWAY FROM YOU! 💃🕺✨</h2>
+  <div class="lineup" id="lineup"></div>
+  <audio id="music" src="gajuwaka_pilla.mp3"></audio>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const reveal = document.getElementById("reveal");
+const music = document.getElementById("music");
+const lineup = document.getElementById("lineup");
+
+let noCount = 0;
+let yesScale = 1;
+
+// Pictures for the lineup (ADD THESE FILES!)
+const pictures = [
+  "banana.png",      // A heart image
+  "vamsi.jpg",      // Vamsi's picture
+  "dumpling.png",        // Your picture
+  "panini.png",    // Cute couple pic 1
+  "hamster.png",    // Cute couple pic 2
+     // A memory together
+];
+
+// Sparkle trail effect
+function createTrailSparkle(x, y) {
+  const sparkle = document.createElement('div');
+  sparkle.className = 'trail-sparkle';
+  sparkle.style.left = x + 'px';
+  sparkle.style.top = y + 'px';
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 1000);
+}
+
+// Confetti explosion
+function createConfetti() {
+  const colors = ['#FF69B4', '#FFB6D9', '#E6D5F5', '#FF1493', '#FFC2D4', '#FFE5EC'];
+  for (let i = 0; i < 150; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+    confetti.style.left = Math.random() * 100 + '%';
+    confetti.style.top = '-10px';
+    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 3500);
+  }
+}
+
+function flee() {
+  noCount++;
+
+  const rect = noBtn.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  
+  // Sparkle trail
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      createTrailSparkle(
+        x + (Math.random() - 0.5) * 30,
+        y + (Math.random() - 0.5) * 30
+      );
+    }, i * 50);
+  }
+
+  // Move NO button
+  const maxX = window.innerWidth - 150;
+  const maxY = window.innerHeight - 100;
+  noBtn.style.left = Math.random() * maxX + 'px';
+  noBtn.style.top = Math.random() * maxY + 'px';
+
+  // Shrink NO button
+  //const noScale = Math.max(0.4, 1 - noCount * 0.1);
+  //noBtn.style.transform = `scale(${noScale})`;
+
+  // Grow YES button + heart thump
+  yesScale += 0.15;
+  yesBtn.style.transform = `scale(${yesScale})`;
+  yesBtn.classList.add("heartBeat");
+  setTimeout(() => yesBtn.classList.remove("heartBeat"), 400);
+}
+
+noBtn.addEventListener("mouseover", flee);
+noBtn.addEventListener("click", flee);
+noBtn.addEventListener("touchstart", flee);
+
+yesBtn.addEventListener("click", () => {
+  // Confetti explosion!
+  createConfetti();
+  
+  // Hide main, show reveal
+  setTimeout(() => {
+    document.getElementById("main").style.display = "none";
+    reveal.style.display = "flex";
+
+    lineup.innerHTML = ""; // reset lineup
+
+    // Assemble lineup (images fade in)
+    pictures.forEach((src, index) => {
+      const img = document.createElement("img");
+      img.src = src;
+      img.style.transitionDelay = (index * 0.1) + 's';
+      lineup.appendChild(img);
+    });
+
+    // Start music
+    music.play().catch(e => console.log("Music autoplay blocked:", e));
+
+    // Start dancing AFTER they line up
+    setTimeout(() => {
+      lineup.classList.add("dance");
+    }, 800);
+  }, 500);
+});
+
+</script>
+
+</body>
+</html>
